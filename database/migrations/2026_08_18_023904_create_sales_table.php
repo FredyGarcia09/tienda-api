@@ -6,13 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
         Schema::create('sales', function (Blueprint $table) {
-            $table->id();
+            // PK
+            $table->increments('id');
+            
+            // FK products(id)
+            $table->unsignedInteger('product_id');
+            $table->foreign('product_id')
+                  ->references('id')
+                  ->on('products')
+                  ->onDelete('restrict')
+                  ->onUpdate('cascade');
+
+            // Métricas de transacción
+            $table->unsignedInteger('quantity');
+            $table->decimal('unit_price', 10, 2);
+            $table->decimal('total_amount', 10, 2);
+            
+            // Marcas de tiempo
             $table->timestamps();
         });
     }

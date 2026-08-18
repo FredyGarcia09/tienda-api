@@ -12,7 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            // PK
+            $table->increments('id');
+            
+            // Atributos
+            $table->string('name', 150);
+            $table->text('description')->nullable();
+            $table->decimal('price', 10, 2);
+            $table->unsignedInteger('stock');
+            $table->boolean('is_active')->default(true);
+            
+            // created_at y updated_at
             $table->timestamps();
         });
     }
