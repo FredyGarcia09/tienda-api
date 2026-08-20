@@ -8,11 +8,20 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     /**
-     * Ver todos los productos. (GET api/products)
+     * Ver todos los productos activos. (GET api/products)
      */
     public function index()
     {
         $products = Product::where('is_active', true)->get();
+        return response()->json($products);
+    }
+
+    /**
+     * Ver todos los productos (activos e inactivos). (GET api/products/all)
+     */
+    public function all()
+    {
+        $products = Product::all();
         return response()->json($products);
     }
 
@@ -68,6 +77,20 @@ class ProductController extends Controller
         $product->update(['is_active' => false]);
         return response()->json([
             'message' => 'Producto eliminado con éxito.'
+        ]);
+    }
+
+    /**
+     * Dar de alta / reactivar un producto inactivo. (PATCH api/products/{id}/activate)
+     */
+    public function activate($id)
+    {
+        $product = Product::findOrFail($id);
+        $product->update(['is_active' => true]);
+
+        return response()->json([
+            'message' => 'Producto dado de alta con éxito.',
+            'product' => $product
         ]);
     }
 }

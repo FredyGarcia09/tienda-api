@@ -4,6 +4,10 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
+// Rutas adicionales para el catálogo de productos
+Route::get('products/all', [ProductController::class, 'all']);
+Route::patch('products/{id}/activate', [ProductController::class, 'activate']);
+
 Route::apiResource('products', ProductController::class);
 /*
 Esta forma es la más detallada para definir las rutas de un recurso
