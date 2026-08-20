@@ -1,18 +1,23 @@
 <?php
 
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
+Route::apiResource('products', ProductController::class);
 /*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Rutas para el módulo de Ventas (Transacciones y Consultas)
-|
+Esta forma es la más detallada para definir las rutas de un recurso
+pero es más larga y enfadosa, por eso, nel
+Route::prefix('products')->group(function () {
+    Route::get('/', [ProductController::class, 'index']);    // GET  /api/products
+    Route::post('/', [ProductController::class, 'store']);   // POST /api/products
+    Route::get('/{id}', [ProductController::class, 'show']); // GET  /api/products/{id}
+    Route::put('/{id}', [ProductController::class, 'update']); // PUT  /api/products/{id}
+    Route::delete('/{id}', [ProductController::class, 'destroy']); // DELETE /api/products/{id}
+});
 */
 
-// Agrupación REST explícita para el recurso sales
+
 Route::prefix('sales')->group(function () {
     Route::get('/', [SaleController::class, 'index']);      // GET  /api/sales
     Route::post('/', [SaleController::class, 'store']);     // POST /api/sales
