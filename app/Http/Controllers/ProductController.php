@@ -8,42 +8,66 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Ver todos los productos. (GET api/products)
      */
     public function index()
     {
-        //
+        $products = Product::where('is_active', true)->get();
+        return response()->json($products);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Crear un producto nuevo. (POST api/products)
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0'
+        ]);
+
+        $product = Product::create($request->all());
+        
+        return response()->json([
+            'message' => 'PRoducto creado exitosamente.',
+            'product' => $product
+        ], 201);
     }
 
     /**
-     * Display the specified resource.
+     * Ver un producto específico. (GET api/products/{id})
      */
-    public function show(Product $product)
+    public function show($id)
     {
-        //
+        $product = Product::where('id', $id)->where('is_active', true)->firstOrFail();
+        return response()->json($product);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Modificar un producto específico. (PUT/PATCH api/products/{id})
      */
-    public function update(Request $request, Product $product)
+    public function update(Request $request, $id)
     {
-        //
+        $product = Product::where('id', $id)->where('is_active', true)->firstOrFail();
+        
+        $product->update($request->all());
+        return response()->json([
+            'message' => 'PRoducto actualizado con éxito.',
+            'product' => $product
+        ]);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * ELiminación lógica de un producto específico. (DELETE api/products/{id})
      */
-    public function destroy(Product $product)
+    public function destroy($id)
     {
-        //
+        $product = Product::where('id', $id)->where('is_active', true)->firstOrFail();
+        $product->update(['is_active' => false]);
+        return response()->json([
+            'message' => 'Producto eliminado con éxito.'
+        ]);
     }
 }
